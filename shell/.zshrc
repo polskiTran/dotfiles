@@ -39,7 +39,9 @@ fi
 export NVM_DIR="$HOME/.nvm"
 
 # PATH priority: pnpm > local > bun > existing PATH
+# pnpm 11+ puts global binaries in $PNPM_HOME/bin; older versions use $PNPM_HOME.
 path=(
+  "$PNPM_HOME/bin"
   "$PNPM_HOME"
   "$HOME/.local/bin"
   "$BUN_INSTALL/bin"
