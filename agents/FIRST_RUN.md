@@ -75,7 +75,7 @@ Optional skills used on this machine (install if working with Railway):
   - **Playwright** (or the project's verification harness) for deterministic multi-viewport sweeps, regression tests, and CI.
   - **`agent-browser`** for agent-side interactive exploration and live debugging.
   - **T3 `preview_*`** when the user wants to see or drive the live page together.
-- **Claude Code plugins:** `claude/settings.json` enables `pstack@cursor-plugins` and `mattpocock-skills@mattpocock` via `extraKnownMarketplaces`. Linking `settings.json` declares them, but Claude Code still needs network/GitHub access on first launch (or `/plugin` sync) to download their caches into `~/.claude/plugins/`.
+- **Claude Code plugins:** `claude/settings.json` enables `pstack@cursor-plugins`, `mattpocock-skills@mattpocock`, `cloudflare@cloudflare`, and `railway@railway-skills` via `extraKnownMarketplaces`. Linking `settings.json` declares them, but Claude Code still needs network/GitHub access on first launch (or `/plugin` sync) to download their caches into `~/.claude/plugins/`.
 
 ## 5. Playwright & project-level browser quirks
 
