@@ -76,7 +76,3 @@
 **/recovery*.jsonlz4
 **/.headless-profile/
 # firefox/**/*sideber*.json
-
-# obsidan workspace
-workspace.json
-bookmarks.json

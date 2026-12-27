@@ -1,0 +1,153 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+    "logo": {
+        "source": "~/.config/fastfetch/fastfetch_ascii_art.txt",
+        "type": "file",
+        "padding": {
+            "top": 1,
+            "left": 1,
+            "right": 3
+        },
+        "color": {
+            "1": "38;2;220;215;186",
+            "2": "38;2;126;156;216",
+            "3": "38;2;230;195;132",
+            "4": "38;2;210;126;153",
+            "5": "38;2;152;187;108",
+            "6": "38;2;122;168;159",
+            "7": "38;2;149;127;184",
+            "8": "38;2;255;160;102",
+            "9": "38;2;166;166;156"
+        }
+    },
+    "display": {
+        "brightColor": false,
+        "separator": "  ",
+        "color": {
+            "keys": "38;2;126;156;216",
+            "title": "38;2;220;215;186",
+            "output": "38;2;220;215;186",
+            "separator": "38;2;84;84;109"
+        },
+        "key": {
+            "width": 11
+        },
+        "duration": {
+            "abbreviation": true,
+            "spaceBeforeUnit": "never"
+        },
+        "size": {
+            "ndigits": 1,
+            "spaceBeforeUnit": "never"
+        },
+        "bar": {
+            "char": {
+                "elapsed": "━",
+                "total": "━"
+            },
+            "border": {
+                "left": "",
+                "right": ""
+            },
+            "color": {
+                "elapsed": "auto",
+                "total": "38;2;72;72;96"
+            },
+            "width": 10
+        },
+        "percent": {
+            "type": ["bar", "num", "num-color"],
+            "ndigits": 0,
+            "color": {
+                "green": "38;2;152;187;108",
+                "yellow": "38;2;230;195;132",
+                "red": "38;2;228;104;118"
+            }
+        }
+    },
+    "modules": [
+        {
+            "type": "title",
+            "format": "{#1;38;2;126;156;216}{user-name}{#}{#38;2;114;113;105}@{#}{#1;38;2;152;187;108}{host-name}{#}"
+        },
+        {
+            "type": "custom",
+            "format": "{#38;2;84;84;109}──────────────────────────────────────────{#}"
+        },
+        {
+            "type": "os",
+            "key": "󰌢  os",
+            "keyColor": "38;2;126;156;216",
+            "format": "{name} {version-id} {#38;2;114;113;105}({arch}){#}"
+        },
+        {
+            "type": "kernel",
+            "key": "  kernel",
+            "keyColor": "38;2;126;156;216",
+            "format": "{release}"
+        },
+        {
+            "type": "uptime",
+            "key": "󰥔  uptime",
+            "keyColor": "38;2;126;156;216",
+            "format": "{formatted}"
+        },
+        {
+            "type": "packages",
+            "key": "󰏗  pkgs",
+            "keyColor": "38;2;126;156;216"
+        },
+        {
+            "type": "shell",
+            "key": "  shell",
+            "keyColor": "38;2;152;187;108",
+            "format": "{pretty-name} {#38;2;114;113;105}{version}{#}"
+        },
+        {
+            "type": "terminal",
+            "key": "  term",
+            "keyColor": "38;2;152;187;108",
+            "format": "{pretty-name}"
+        },
+        {
+            "type": "custom",
+            "format": "{#38;2;72;72;96}┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄{#}"
+        },
+        {
+            "type": "cpu",
+            "key": "  cpu",
+            "keyColor": "38;2;230;195;132",
+            "format": "{name} {#38;2;114;113;105}({cores-logical} threads){#}"
+        },
+        {
+            "type": "gpu",
+            "key": "󰢮  gpu",
+            "keyColor": "38;2;230;195;132",
+            "format": "{name}"
+        },
+        {
+            "type": "memory",
+            "key": "󰍛  mem",
+            "keyColor": "38;2;255;160;102",
+            "format": "{percentage-bar}  {used}/{total} {#38;2;114;113;105}·{#} {percentage}"
+        },
+        {
+            "type": "disk",
+            "key": "󰋊  disk",
+            "keyColor": "38;2;255;160;102",
+            "folders": "/",
+            "format": "{size-percentage-bar}  {size-used}/{size-total} {#38;2;114;113;105}·{#} {size-percentage}"
+        },
+        {
+            "type": "battery",
+            "key": "󰁹  bat",
+            "keyColor": "38;2;210;126;153",
+            "format": "{capacity-bar}  {capacity} {#38;2;114;113;105}· {status}{#}"
+        },
+        "break",
+        {
+            "type": "custom",
+            "format": "{#38;2;228;104;118}●  {#38;2;255;160;102}●  {#38;2;230;195;132}●  {#38;2;152;187;108}●  {#38;2;122;168;159}●  {#38;2;126;156;216}●  {#38;2;149;127;184}●  {#38;2;210;126;153}●  {#38;2;220;215;186}●{#}"
+        }
+    ]
+}

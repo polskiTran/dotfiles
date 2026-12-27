@@ -1,0 +1,56 @@
+# Everything a new Mac needs: `brew bundle --file=macos/Brewfile`
+# See what's installed but unlisted: `brew bundle cleanup --file=macos/Brewfile`
+
+tap "docker/tap", trusted: true
+
+# ======= SHELL & TERMINAL =======
+brew "bat"
+brew "btop"
+brew "eza"
+brew "fastfetch"
+brew "fzf"
+brew "starship"
+brew "zoxide"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+cask "ghostty"
+
+# ======= GIT =======
+brew "gh"
+brew "git"
+cask "git-credential-manager"
+cask "github"
+
+# ======= LANGUAGES & BUILD =======
+brew "bun"
+brew "libomp"
+brew "pnpm"
+brew "poppler"
+brew "uv"
+uv "ty"
+
+# ======= AI & AGENTS =======
+cask "docker/tap/sbx", trusted: true
+
+# ======= EDITORS & TOOLS =======
+cask "docker-desktop"
+cask "visual-studio-code"
+cask "zed"
+
+# ======= NOTES =======
+cask "obsidian"
+
+# ======= BROWSERS =======
+cask "firefox"
+cask "google-chrome"
+cask "helium-browser"
+
+# ======= FONTS =======
+cask "font-hack-nerd-font"
+cask "font-martian-mono"
+
+# ======= EVERYDAY =======
+brew "mole"
+cask "istat-menus"
+cask "rectangle"
+cask "spotify"
