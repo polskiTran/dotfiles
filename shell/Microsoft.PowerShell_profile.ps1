@@ -76,11 +76,17 @@ if (Get-Command zoxide -ErrorAction SilentlyContinue) {
     Invoke-Expression (& { (zoxide init powershell | Out-String) })
 }
 
-# fzf defaults backed by fd so .gitignore is respected
+# fzf defaults backed by fd + bat/eza previews
 if (Get-Command fd -ErrorAction SilentlyContinue) {
     $env:FZF_DEFAULT_COMMAND = 'fd --type f --hidden --exclude .git'
     $env:FZF_CTRL_T_COMMAND = $env:FZF_DEFAULT_COMMAND
     $env:FZF_ALT_C_COMMAND = 'fd --type d --hidden --exclude .git'
+}
+if (Get-Command bat -ErrorAction SilentlyContinue) {
+    $env:FZF_CTRL_T_OPTS = "--preview 'bat -n --color=always --line-range :200 {}'"
+}
+if (Get-Command eza -ErrorAction SilentlyContinue) {
+    $env:FZF_ALT_C_OPTS = "--preview 'eza --tree --level=2 --color=always --icons=auto {}'"
 }
 
 # ======= READLINE SUGGESTIONS =======

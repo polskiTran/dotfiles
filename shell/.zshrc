@@ -29,14 +29,50 @@ if (( _is_macos )) && [[ -r "$DOTFILES/shell/.zshenv" ]]; then
 fi
 
 
+# ======= SHELL OPTIONS & KEYBINDINGS =======
+
+setopt AUTO_CD
+setopt AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_SILENT
+setopt INTERACTIVE_COMMENTS
+
+# Default editor for Ctrl-X Ctrl-E (avoid 'vi' so Zsh stays in Emacs keymap)
+: "${EDITOR:=nano}"
+export EDITOR
+
+# Prefix-filtered Up/Down history search (normal & application cursor modes)
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+
+# Word navigation (Ctrl+Left / Ctrl+Right)
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+
+# Open current command line in $EDITOR (Ctrl-X Ctrl-E)
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^X^E' edit-command-line
+
+
 # ======= COMPLETION SYSTEM =======
+
+# Populate LS_COLORS on Linux so completion menus color file types
+if (( $+commands[dircolors] )); then
+  eval "$(command dircolors -b)"
+fi
 
 # Initialize Zsh completions with standard security checks.
 autoload -Uz compinit
 compinit
 
-# Case-insensitive tab completion
+# Case-insensitive tab completion with interactive arrow-key menu
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' menu select
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 
 
 # ======= FILE & DIRECTORY ALIASES =======
@@ -90,12 +126,18 @@ if (( $+commands[zoxide] )); then
   eval "$(command zoxide init zsh)"
 fi
 
-# fzf key bindings and fuzzy completion (backed by fd so .gitignore is respected)
+# fzf key bindings and fuzzy completion (fd search + bat/eza previews)
 if (( $+commands[fzf] )); then
   if (( $+commands[fd] )); then
     export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
     export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
     export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+  fi
+  if (( $+commands[bat] )); then
+    export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always --line-range :200 {}'"
+  fi
+  if (( $+commands[eza] )); then
+    export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always --icons=auto {}'"
   fi
   source <(command fzf --zsh)
 fi
