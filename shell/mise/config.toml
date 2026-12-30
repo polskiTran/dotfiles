@@ -1,6 +1,6 @@
 [tools]
 # Runtimes & JS tooling (Python is owned separately by uv)
-node = "22"
+node = "26"
 pnpm = "latest"
 bun = "latest"
 
