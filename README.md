@@ -1,37 +1,47 @@
 # dotfiles
 
-polski's dotfiles — shared configs with thin platform bootstraps for macOS and WSL2.
+polski's dotfiles — shared configs with thin bootstraps for macOS, WSL2, and Windows PowerShell 7.
 
 ## Layout
 
 ```text
-├── agents/     Shared coding-agent instructions, Claude settings, and first-run guide
-├── apps/       Desktop app configs (firefox, vscode, zed)
-├── macos/      macOS-only Brewfile and bootstrap.sh
-├── sbx/        Docker Sandbox (sbx) kits (claude-kit, pi-kit)
-├── shell/      Shared CLI configs (.zshrc, starship.toml, fastfetch)
-└── wsl/        Lean Ubuntu/WSL2 bootstrap.sh
+├── bootstrap.sh   Cross-platform bootstrap for macOS and Ubuntu/WSL2
+├── bootstrap.ps1  Windows bootstrap for PowerShell 7 (pwsh)
+├── agents/        Shared coding-agent instructions, Claude settings, and first-run guide
+├── apps/          Desktop app configs (firefox, vscode, zed)
+├── macos/         macOS-only Brewfile
+├── sbx/           Docker Sandbox (sbx) kits (claude-kit, pi-kit)
+└── shell/         Shared CLI configs (.zshenv, .zshrc, Microsoft.PowerShell_profile.ps1, git/config, mise/config.toml, starship.toml, fastfetch)
 ```
 
-## New Mac
+## Setup
 
-```bash
-git clone https://github.com/polskiTran/dotfiles.git ~/Documents/GitHub/dotfiles
-~/Documents/GitHub/dotfiles/macos/bootstrap.sh
-```
-
-Installs everything in [macos/Brewfile](macos/Brewfile), the tools Homebrew doesn't cover, and links shell, app, and agent configs.
-
-## New WSL2 (Ubuntu)
+### macOS & WSL2 (Ubuntu)
 
 ```bash
 git clone https://github.com/polskiTran/dotfiles.git ~/Github/dotfiles
-~/Github/dotfiles/wsl/bootstrap.sh
+~/Github/dotfiles/bootstrap.sh
 ```
 
-Installs the lean WSL CLI stack (`zsh`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `eza`, `bat`, `fzf`, `zoxide`, `fastfetch`, `libomp-dev`, `poppler-utils`, `starship`, `uv`, `ty`, `bun`, `nvm`), sets `zsh` as default shell, and links `.zshrc`, `starship.toml`, `fastfetch`, and `agents/` configs.
+- **macOS:** installs Homebrew + [macos/Brewfile](macos/Brewfile), links shell, agent, and desktop app configs, and runs `mise install`.
+- **WSL2 (Ubuntu):** installs the lean apt stack (`zsh`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `eza`, `btop`, `fastfetch`, `libomp-dev`, `poppler-utils`, `unzip`, `curl`, `git`), `uv` (+ `ruff`, `ty`), and `mise`, links shell and agent configs, runs `mise install`, and sets `zsh` as the default shell.
 
-Machine-specific shell additions (e.g. `~/.railway/env`) go in `~/.zshrc.local` (sourced automatically by `shell/.zshrc`, untracked).
+### Windows (PowerShell 7)
+
+Requires PowerShell 7 (`pwsh`) and Windows Developer Mode (for non-admin symlinks):
+
+```powershell
+git clone https://github.com/polskiTran/dotfiles.git ~/Documents/GitHub/dotfiles
+~/Documents/GitHub/dotfiles/bootstrap.ps1
+```
+
+Installs `git`, `mise`, `uv` (+ `ruff`, `ty`), `eza`, `btop4win`, and `fastfetch` via `winget`, puts `mise` shims on User `PATH`, links the PowerShell 7 profile, shared configs, and agent configs, and runs `mise install`.
+
+### Shared `mise` toolset
+
+Across all three platforms, [shell/mise/config.toml](shell/mise/config.toml) installs `node`, `pnpm`, `bun`, `bat`, `fd`, `fzf`, `gh`, `jq`, `ripgrep`, `starship`, `zoxide`, and `agent-browser` identically.
+
+Machine-specific shell overrides go in `~/.zshrc.local` (macOS/WSL2) or `profile.local.ps1` next to `$PROFILE` (Windows). Machine-specific Git settings (e.g. credential helpers) stay in `~/.gitconfig`.
 
 ## Adding macOS software
 

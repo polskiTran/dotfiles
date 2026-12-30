@@ -4,29 +4,26 @@
 tap "docker/tap", trusted: true
 
 # ======= SHELL & TERMINAL =======
-brew "bat"
+# Cross-platform CLI tools (bat, bun, fd, fzf, gh, jq, node, pnpm, rg, starship, zoxide)
+# are managed in shell/mise/config.toml so macOS and WSL2 stay identical.
 brew "btop"
 brew "eza"
 brew "fastfetch"
-brew "fzf"
-brew "starship"
-brew "zoxide"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 cask "ghostty"
 
 # ======= GIT =======
-brew "gh"
 brew "git"
 cask "git-credential-manager"
 cask "github"
 
 # ======= LANGUAGES & BUILD =======
-brew "bun"
 brew "libomp"
-brew "pnpm"
+brew "mise"
 brew "poppler"
 brew "uv"
+uv "ruff"
 uv "ty"
 
 # ======= AI & AGENTS =======

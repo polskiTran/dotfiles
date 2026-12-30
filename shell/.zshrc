@@ -22,33 +22,11 @@ fi
 
 # ======= ENVIRONMENT & PATH =======
 
-# Deduplicate PATH while preserving first-match priority.
-typeset -U path
-
-# Bun
-export BUN_INSTALL="$HOME/.bun"
-
-# pnpm
-if (( _is_macos )); then
-  export PNPM_HOME="$HOME/Library/pnpm"
-else
-  export PNPM_HOME="$HOME/.local/share/pnpm"
+# PATH & PNPM_HOME are defined once in shell/.zshenv. Re-source it on macOS
+# because /etc/zprofile (path_helper) reorders PATH between .zshenv and .zshrc.
+if (( _is_macos )) && [[ -r "$DOTFILES/shell/.zshenv" ]]; then
+  source "$DOTFILES/shell/.zshenv"
 fi
-
-# NVM (initialized lazily below)
-export NVM_DIR="$HOME/.nvm"
-
-# PATH priority: pnpm > local > bun > existing PATH
-# pnpm 11+ puts global binaries in $PNPM_HOME/bin; older versions use $PNPM_HOME.
-path=(
-  "$PNPM_HOME/bin"
-  "$PNPM_HOME"
-  "$HOME/.local/bin"
-  "$BUN_INSTALL/bin"
-  $path
-)
-
-export PATH
 
 
 # ======= COMPLETION SYSTEM =======
@@ -60,16 +38,16 @@ compinit
 # Case-insensitive tab completion
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
-# Bun completions
-if [[ -r "$BUN_INSTALL/_bun" ]]; then
-  source "$BUN_INSTALL/_bun"
-fi
-
 
 # ======= CLI TOOL INTEGRATIONS =======
 
-# Starship prompt
-if (( $+commands[starship] )); then
+# mise runtime & CLI manager (puts direct install paths ahead of shims)
+if (( $+commands[mise] )); then
+  eval "$(command mise activate zsh)"
+fi
+
+# Starship prompt (skip under TERM=dumb, e.g. IDE / agent environment probes)
+if [[ "$TERM" != dumb ]] && (( $+commands[starship] )); then
   eval "$(command starship init zsh)"
 fi
 
@@ -78,8 +56,13 @@ if (( $+commands[zoxide] )); then
   eval "$(command zoxide init zsh)"
 fi
 
-# fzf key bindings and fuzzy completion
+# fzf key bindings and fuzzy completion (backed by fd so .gitignore is respected)
 if (( $+commands[fzf] )); then
+  if (( $+commands[fd] )); then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+  fi
   source <(command fzf --zsh)
 fi
 
@@ -106,43 +89,6 @@ if (( $+commands[sbx] )); then
   alias pi-sbx='sbx run "$DOTFILES/sbx/pi-kit/"'
   alias claude-new-sbx='sbx run claude --kit "$DOTFILES/sbx/claude-kit/" -m 8gb'
   alias claude-sbx='sbx run claude'
-fi
-
-
-# ======= LAZY NVM =======
-
-# Load NVM only on the first invocation of Node-based CLIs so shell
-# startup stays fast when Node isn't needed.
-
-lazynvm() {
-  local nvm_script="$NVM_DIR/nvm.sh"
-
-  if [[ ! -r "$nvm_script" ]]; then
-    print -u2 "NVM initialization failed: $nvm_script"
-    return 1
-  fi
-
-  # Remove wrappers before sourcing to avoid recursive calls.
-  unfunction nvm node npm npx pnpm agent-browser 2>/dev/null
-
-  # Initialize NVM and its default version selection.
-  source "$nvm_script" || {
-    print -u2 "Failed to initialize NVM"
-    return 1
-  }
-}
-
-nvm() { lazynvm || return 1; nvm "$@"; }
-node() { lazynvm || return 1; command node "$@"; }
-npm() { lazynvm || return 1; command npm "$@"; }
-npx() { lazynvm || return 1; command npx "$@"; }
-
-# Wrap NVM-installed globals only if not already available on PATH (e.g., Homebrew pnpm on macOS).
-if (( ! $+commands[pnpm] )); then
-  pnpm() { lazynvm || return 1; command pnpm "$@"; }
-fi
-if (( ! $+commands[agent-browser] )); then
-  agent-browser() { lazynvm || return 1; command agent-browser "$@"; }
 fi
 
 
@@ -179,7 +125,9 @@ _startup_banner() {
   print -P "%F{8}[${shell_info} | ${machine_info} | ${HOST}]%f"
   print "keep it up. dont give up. keep going"
 }
-_startup_banner
+if [[ -t 1 && "$TERM" != dumb ]]; then
+  _startup_banner
+fi
 unfunction _startup_banner
 unset _is_macos _is_wsl
 

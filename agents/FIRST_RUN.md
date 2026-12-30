@@ -4,7 +4,9 @@ Runbook for a coding agent bootstrapping a fresh machine (Linux / WSL2 / macOS) 
 
 ## 1. Link global instructions and Claude settings
 
-`AGENTS.md` in this folder is the shared global instruction file for Claude Code, Codex, and Gemini/Antigravity. Link it into each provider's home directory, and link Claude's `settings.json`:
+Run `./bootstrap.sh` from the dotfiles repo root to link `AGENTS.md` (shared across Claude Code, Codex, and Gemini/Antigravity), Claude's `settings.json`, and shell/mise configs.
+
+Manual fallback if bootstrapping only agent configs:
 
 ```bash
 DOTFILES_AGENTS="$(cd "$(dirname "$0")" && pwd)" # or /path/to/dotfiles/agents
@@ -23,7 +25,7 @@ If any target already exists as a regular file with local changes, diff it befor
 
 Global instructions expect these on `PATH`:
 
-- **Node ≥ 22** (via `nvm`) and **`pnpm`**
+- **Node ≥ 22** and **`pnpm`** (via `mise`)
 - **`uv`** for Python (`AGENTS.md` forbids bare `python`/`pip`)
 - **`gh`** (GitHub CLI) for issues and PRs
 
@@ -33,12 +35,11 @@ Check with:
 node -v && pnpm -v && uv --version && gh --version
 ```
 
-## 3. Install `agent-browser` (Vercel) and its browser
+## 3. Install `agent-browser`'s browser binary
 
-Used for agent-side interactive browser exploration and live debugging:
+`agent-browser` itself is installed via `mise` (`shell/mise/config.toml`). On a fresh machine, download its Chromium binary once:
 
 ```bash
-npm install -g agent-browser
 agent-browser install
 ```
 

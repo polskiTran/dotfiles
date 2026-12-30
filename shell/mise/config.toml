@@ -1,0 +1,21 @@
+[tools]
+# Runtimes & JS tooling (Python is owned separately by uv)
+node = "22"
+pnpm = "latest"
+bun = "latest"
+
+# Cross-platform CLI tools (prebuilt binaries on both macOS and Linux)
+bat = "latest"
+fd = "latest"
+fzf = "latest"
+gh = "latest"
+jq = "latest"
+ripgrep = "latest"
+starship = "latest"
+zoxide = "latest"
+
+# Global npm CLIs (kept independent of the Node version so upgrades don't drop them)
+"npm:agent-browser" = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
