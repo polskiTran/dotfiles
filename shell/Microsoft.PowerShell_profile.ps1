@@ -29,29 +29,6 @@ foreach ($p in $_extraPaths) {
 }
 Remove-Variable _extraPaths -ErrorAction SilentlyContinue
 
-# ======= CLI TOOL INTEGRATIONS =======
-# mise runtime & CLI manager (puts direct install paths ahead of shims)
-if (Get-Command mise -ErrorAction SilentlyContinue) {
-    (& mise activate pwsh) | Out-String | Invoke-Expression
-}
-
-# Starship prompt (skip under TERM=dumb, e.g. IDE / agent environment probes)
-if ($env:TERM -ne 'dumb' -and (Get-Command starship -ErrorAction SilentlyContinue)) {
-    Invoke-Expression (& starship init powershell)
-}
-
-# Zoxide directory navigation
-if (Get-Command zoxide -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& { (zoxide init powershell | Out-String) })
-}
-
-# fzf defaults backed by fd so .gitignore is respected
-if (Get-Command fd -ErrorAction SilentlyContinue) {
-    $env:FZF_DEFAULT_COMMAND = 'fd --type f --hidden --exclude .git'
-    $env:FZF_CTRL_T_COMMAND = $env:FZF_DEFAULT_COMMAND
-    $env:FZF_ALT_C_COMMAND = 'fd --type d --hidden --exclude .git'
-}
-
 # ======= FILE & DIRECTORY HELPERS =======
 if (Get-Command eza -ErrorAction SilentlyContinue) {
     Remove-Item Alias:ls -Force -ErrorAction SilentlyContinue
@@ -75,19 +52,43 @@ if (Get-Command sbx -ErrorAction SilentlyContinue) {
     function claude-sbx { sbx run claude @args }
 }
 
+# ======= MACHINE-LOCAL OVERRIDES =======
+# Sourced before `mise activate` so machine-local PATH changes are settled first.
+$_localProfile = Join-Path (Split-Path $PROFILE) 'profile.local.ps1'
+if (Test-Path $_localProfile) {
+    . $_localProfile
+}
+Remove-Variable _localProfile -ErrorAction SilentlyContinue
+
+# ======= CLI TOOL INTEGRATIONS =======
+# mise runtime & CLI manager (puts direct install paths ahead of shims)
+if (Get-Command mise -ErrorAction SilentlyContinue) {
+    (& mise activate pwsh) | Out-String | Invoke-Expression
+}
+
+# Starship prompt (skip under TERM=dumb, e.g. IDE / agent environment probes)
+if ($env:TERM -ne 'dumb' -and (Get-Command starship -ErrorAction SilentlyContinue)) {
+    Invoke-Expression (& starship init powershell)
+}
+
+# Zoxide directory navigation
+if (Get-Command zoxide -ErrorAction SilentlyContinue) {
+    Invoke-Expression (& { (zoxide init powershell | Out-String) })
+}
+
+# fzf defaults backed by fd so .gitignore is respected
+if (Get-Command fd -ErrorAction SilentlyContinue) {
+    $env:FZF_DEFAULT_COMMAND = 'fd --type f --hidden --exclude .git'
+    $env:FZF_CTRL_T_COMMAND = $env:FZF_DEFAULT_COMMAND
+    $env:FZF_ALT_C_COMMAND = 'fd --type d --hidden --exclude .git'
+}
+
 # ======= READLINE SUGGESTIONS =======
 if (-not [Console]::IsOutputRedirected -and (Get-Module -Name PSReadLine)) {
     try {
         Set-PSReadLineOption -PredictionSource History -PredictionViewStyle InlineView -ErrorAction Stop
     } catch {}
 }
-
-# ======= MACHINE-LOCAL OVERRIDES =======
-$_localProfile = Join-Path (Split-Path $PROFILE) 'profile.local.ps1'
-if (Test-Path $_localProfile) {
-    . $_localProfile
-}
-Remove-Variable _localProfile -ErrorAction SilentlyContinue
 
 # ======= STARTUP MESSAGE =======
 if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsOutputRedirected -and $env:TERM -ne 'dumb') {

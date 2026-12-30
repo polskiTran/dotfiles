@@ -39,34 +39,6 @@ compinit
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
 
-# ======= CLI TOOL INTEGRATIONS =======
-
-# mise runtime & CLI manager (puts direct install paths ahead of shims)
-if (( $+commands[mise] )); then
-  eval "$(command mise activate zsh)"
-fi
-
-# Starship prompt (skip under TERM=dumb, e.g. IDE / agent environment probes)
-if [[ "$TERM" != dumb ]] && (( $+commands[starship] )); then
-  eval "$(command starship init zsh)"
-fi
-
-# Zoxide directory navigation
-if (( $+commands[zoxide] )); then
-  eval "$(command zoxide init zsh)"
-fi
-
-# fzf key bindings and fuzzy completion (backed by fd so .gitignore is respected)
-if (( $+commands[fzf] )); then
-  if (( $+commands[fd] )); then
-    export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
-    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
-  fi
-  source <(command fzf --zsh)
-fi
-
-
 # ======= FILE & DIRECTORY ALIASES =======
 
 if (( $+commands[eza] )); then
@@ -93,9 +65,39 @@ fi
 
 
 # ======= MACHINE-LOCAL OVERRIDES =======
+# Sourced before `mise activate` so machine-local PATH changes (e.g. ~/.railway/env)
+# don't invalidate mise's initial PATH snapshot and trigger a duplicate hook on precmd.
 
 if [[ -r "$HOME/.zshrc.local" ]]; then
   source "$HOME/.zshrc.local"
+fi
+
+
+# ======= CLI TOOL INTEGRATIONS =======
+
+# mise runtime & CLI manager (puts direct install paths ahead of shims)
+if (( $+commands[mise] )); then
+  eval "$(command mise activate zsh)"
+fi
+
+# Starship prompt (skip under TERM=dumb, e.g. IDE / agent environment probes)
+if [[ "$TERM" != dumb ]] && (( $+commands[starship] )); then
+  eval "$(command starship init zsh)"
+fi
+
+# Zoxide directory navigation
+if (( $+commands[zoxide] )); then
+  eval "$(command zoxide init zsh)"
+fi
+
+# fzf key bindings and fuzzy completion (backed by fd so .gitignore is respected)
+if (( $+commands[fzf] )); then
+  if (( $+commands[fd] )); then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+  fi
+  source <(command fzf --zsh)
 fi
 
 
