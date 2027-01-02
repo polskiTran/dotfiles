@@ -65,6 +65,7 @@ esac
 # ======= SHARED CONFIG LINKS =======
 link "$DOTFILES/shell/.zshenv" "$HOME/.zshenv"
 link "$DOTFILES/shell/.zshrc" "$HOME/.zshrc"
+link "$DOTFILES/shell/.profile" "$HOME/.profile"
 link "$DOTFILES/shell/git/config" "$HOME/.config/git/config"
 link "$DOTFILES/shell/mise/config.toml" "$HOME/.config/mise/config.toml"
 link "$DOTFILES/shell/starship.toml" "$HOME/.config/starship.toml"
@@ -87,6 +88,7 @@ case "$(uname -s)" in
     link "$DOTFILES/apps/vscode/settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
     ;;
   Linux)
+    link "$DOTFILES/shell/environment.d/999-path.conf" "$HOME/.config/environment.d/999-path.conf"
     ZSH_BIN="$(command -v zsh)"
     if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "$ZSH_BIN" ]]; then
       sudo chsh -s "$ZSH_BIN" "$USER"

@@ -11,7 +11,7 @@ polski's dotfiles — shared configs with thin bootstraps for macOS, WSL2, and W
 ├── apps/          Desktop app configs (firefox, vscode, zed)
 ├── macos/         macOS-only Brewfile
 ├── sbx/           Docker Sandbox (sbx) kits (claude-kit, pi-kit)
-└── shell/         Shared CLI configs (.zshenv, .zshrc, Microsoft.PowerShell_profile.ps1, git/config, mise/config.toml, starship.toml, fastfetch)
+└── shell/         Shared CLI configs (.zshenv, .zshrc, .profile, environment.d/999-path.conf, Microsoft.PowerShell_profile.ps1, git/config, mise/config.toml, starship.toml, fastfetch)
 ```
 
 ## Setup
